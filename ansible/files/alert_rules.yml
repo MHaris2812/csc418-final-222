@@ -1,0 +1,20 @@
+groups:
+  - name: shopcalc-alerts
+    rules:
+      # up is 1 when the last scrape worked and 0 when it failed
+      - alert: AppDown
+        expr: up{job="shopcalc"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "ShopCalc on {{ $labels.instance }} has been down for 1 minute"
+
+      # CPU used = 100 - idle. Threshold = 60 + 5 x (222 mod 4) = 70
+      - alert: HighCPU
+        expr: 100 - (avg by (instance) (rate(node_cpu_seconds_total{mode="idle"}[1m])) * 100) > 70
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "CPU on {{ $labels.instance }} is {{ $value | printf \"%.0f\" }}% (limit 70%)"
