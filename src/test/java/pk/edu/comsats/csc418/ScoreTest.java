@@ -37,7 +37,7 @@ class ScoreTest {
 
     @Test
     void scoreOfFiveIsFortyOne() {
-        assertEquals(42, new Calculator().score(5));
+        assertEquals(41, new Calculator().score(5));
     }
 
     @Test
